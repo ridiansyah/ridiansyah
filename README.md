@@ -58,8 +58,6 @@
   &nbsp;About Me
 </h2>
 
-<img align="right" src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Animals/Unicorn.png" width="120" alt="Unicorn" />
-
 ```typescript
 const wahyu = {
   location: "Sleman, Indonesia 🇮🇩",
