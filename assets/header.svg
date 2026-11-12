@@ -4,18 +4,18 @@
   <style>
     .serif { font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; }
     .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
-    .drift { animation: drift 2.4s cubic-bezier(.2,.7,.2,1) both; }
+    .drift { animation: drift 2.4s cubic-bezier(.2,.7,.2,1) both, float 7s 2.4s ease-in-out infinite; }
     .tether { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s .8s ease-out forwards; }
     .anchor { opacity: 0; animation: fade .4s 2.3s forwards; }
-    .tw1 { animation: tw 1.4s .2s 2; }
-    .tw2 { animation: tw 1.8s .9s 2; }
-    .tw3 { animation: tw 1.2s 1.4s 2; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation-name: pulse; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+    @keyframes pulse { 50% { opacity: 1; transform: scale(1.8); } }
     @keyframes drift { from { transform: translate(40px, 30px) rotate(6deg); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes float { 0%, 100% { transform: none; } 50% { transform: translate(6px, -10px) rotate(-4deg); } }
     @keyframes draw { to { stroke-dashoffset: 0; } }
     @keyframes fade { to { opacity: 1; } }
-    @keyframes tw { 50% { opacity: .15; } }
     @media (prefers-reduced-motion: reduce) {
-      .drift, .tether, .anchor, .tw1, .tw2, .tw3 { animation: none; stroke-dashoffset: 0; opacity: 1; }
+      .drift, .tether, .anchor { animation: none; stroke-dashoffset: 0; opacity: 1; }
+      .pulse { animation: none; }
     }
   </style>
   <defs>
@@ -32,24 +32,24 @@
 
     <!-- stars -->
     <g fill="#EDEAE3">
-      <circle cx="64" cy="132" r="1" opacity=".5"/>
-      <circle cx="214" cy="42" r="1.2" opacity=".6"/>
-      <circle cx="388" cy="96" r=".9" opacity=".4"/>
-      <circle cx="452" cy="30" r="1.4" opacity=".7" class="tw1"/>
-      <circle cx="560" cy="118" r="1" opacity=".45"/>
-      <circle cx="642" cy="56" r="1.6" opacity=".8" class="tw2"/>
-      <circle cx="716" cy="160" r=".8" opacity=".35"/>
-      <circle cx="770" cy="34" r="1.1" opacity=".55"/>
-      <circle cx="1010" cy="120" r="1.3" opacity=".6"/>
-      <circle cx="1080" cy="196" r=".9" opacity=".4"/>
-      <circle cx="1150" cy="140" r="1.5" opacity=".7" class="tw3"/>
-      <circle cx="1132" cy="252" r="1" opacity=".45"/>
-      <circle cx="690" cy="236" r="1.1" opacity=".5"/>
-      <circle cx="728" cy="330" r=".9" opacity=".35"/>
-      <circle cx="520" cy="392" r="1.2" opacity=".5"/>
-      <circle cx="304" cy="414" r=".8" opacity=".35"/>
-      <circle cx="40" cy="404" r="1.1" opacity=".45"/>
-      <circle cx="636" cy="414" r="1.3" opacity=".55"/>
+      <circle cx="64" cy="132" r="1" opacity=".5" class="pulse" style="animation-duration:3.2s;animation-delay:-0.5s"/>
+      <circle cx="214" cy="42" r="1.2" opacity=".6" class="pulse" style="animation-duration:3.9s;animation-delay:-0.3s"/>
+      <circle cx="388" cy="96" r=".9" opacity=".4" class="pulse" style="animation-duration:3.7s;animation-delay:-1.4s"/>
+      <circle cx="452" cy="30" r="1.4" opacity=".7" class="pulse" style="animation-duration:2.7s;animation-delay:-1.4s"/>
+      <circle cx="560" cy="118" r="1" opacity=".45" class="pulse" style="animation-duration:2.7s;animation-delay:-1.2s"/>
+      <circle cx="642" cy="56" r="1.6" opacity=".8" class="pulse" style="animation-duration:2.7s;animation-delay:-0.2s"/>
+      <circle cx="716" cy="160" r=".8" opacity=".35" class="pulse" style="animation-duration:3.4s;animation-delay:-2.8s"/>
+      <circle cx="770" cy="34" r="1.1" opacity=".55" class="pulse" style="animation-duration:2.8s;animation-delay:-0.6s"/>
+      <circle cx="1010" cy="120" r="1.3" opacity=".6" class="pulse" style="animation-duration:3.9s;animation-delay:-3.7s"/>
+      <circle cx="1080" cy="196" r=".9" opacity=".4" class="pulse" style="animation-duration:3.8s;animation-delay:-1.5s"/>
+      <circle cx="1150" cy="140" r="1.5" opacity=".7" class="pulse" style="animation-duration:4.6s;animation-delay:-0.2s"/>
+      <circle cx="1132" cy="252" r="1" opacity=".45" class="pulse" style="animation-duration:4.3s;animation-delay:-1.2s"/>
+      <circle cx="690" cy="236" r="1.1" opacity=".5" class="pulse" style="animation-duration:2.9s;animation-delay:-0.3s"/>
+      <circle cx="728" cy="330" r=".9" opacity=".35" class="pulse" style="animation-duration:3.2s;animation-delay:-2.6s"/>
+      <circle cx="520" cy="392" r="1.2" opacity=".5" class="pulse" style="animation-duration:3.0s;animation-delay:-1.7s"/>
+      <circle cx="304" cy="414" r=".8" opacity=".35" class="pulse" style="animation-duration:3.9s;animation-delay:-1.5s"/>
+      <circle cx="40" cy="404" r="1.1" opacity=".45" class="pulse" style="animation-duration:3.7s;animation-delay:-0.2s"/>
+      <circle cx="636" cy="414" r="1.3" opacity=".55" class="pulse" style="animation-duration:2.7s;animation-delay:-0.6s"/>
     </g>
 
     <!-- planet, lit on its upper-left rim -->
@@ -67,10 +67,9 @@
     <text x="44" y="286" class="serif" font-size="96" font-style="italic" fill="#EDEAE3" textLength="500" lengthAdjust="spacingAndGlyphs">Ridiansyah</text>
 
     <text x="48" y="360" class="mono" font-size="18" fill="#C9CDD6">Frontend Engineer <tspan fill="#FF7A45">+</tspan> Software Engineer <tspan fill="#FF7A45">+</tspan> Project Manager <tspan fill="#FF7A45">+</tspan> UI/UX Designer</text>
-    <text x="48" y="392" class="mono" font-size="14" fill="#9AA0AA">Sleman, Indonesia. Designs in Figma, ships in React and Vue.</text>
 
-    <!-- tether from astronaut backpack to the name -->
-    <path class="tether" pathLength="1" d="M 868 206 C 800 330, 680 170, 574 262" fill="none" stroke="#9AA0AA" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- tether: starts hidden under the astronaut body so it stays attached while the astronaut floats -->
+    <path class="tether" pathLength="1" d="M 888 194 C 810 330, 680 170, 574 262" fill="none" stroke="#9AA0AA" stroke-width="1.6" stroke-linecap="round"/>
     <circle class="anchor" cx="574" cy="262" r="4.5" fill="#FF7A45"/>
 
     <!-- astronaut -->
