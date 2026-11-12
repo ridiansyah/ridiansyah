@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-labelledby="t d">
+  <title id="t">Wahyu Ridiansyah</title>
+  <desc id="d">An astronaut floating in space, tethered to the name Wahyu Ridiansyah. Frontend engineer, software engineer, project manager and UI/UX designer, Sleman, Indonesia.</desc>
+  <style>
+    .serif { font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; }
+    .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+    .drift { animation: drift 2.4s cubic-bezier(.2,.7,.2,1) both; }
+    .tether { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s .8s ease-out forwards; }
+    .anchor { opacity: 0; animation: fade .4s 2.3s forwards; }
+    .tw1 { animation: tw 1.4s .2s 2; }
+    .tw2 { animation: tw 1.8s .9s 2; }
+    .tw3 { animation: tw 1.2s 1.4s 2; }
+    @keyframes drift { from { transform: translate(40px, 30px) rotate(6deg); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes fade { to { opacity: 1; } }
+    @keyframes tw { 50% { opacity: .15; } }
+    @media (prefers-reduced-motion: reduce) {
+      .drift, .tether, .anchor, .tw1, .tw2, .tw3 { animation: none; stroke-dashoffset: 0; opacity: 1; }
+    }
+  </style>
+  <defs>
+    <clipPath id="frame"><rect width="1200" height="440" rx="16"/></clipPath>
+    <radialGradient id="planet" cx="0.3" cy="0.2" r="0.9">
+      <stop offset="0" stop-color="#232A3D"/>
+      <stop offset="1" stop-color="#0F1320"/>
+    </radialGradient>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="440" fill="#0B0E17"/>
+    <rect x=".75" y=".75" width="1198.5" height="438.5" rx="15.25" fill="none" stroke="#2A3142" stroke-width="1.5"/>
+
+    <!-- stars -->
+    <g fill="#EDEAE3">
+      <circle cx="64" cy="132" r="1" opacity=".5"/>
+      <circle cx="214" cy="42" r="1.2" opacity=".6"/>
+      <circle cx="388" cy="96" r=".9" opacity=".4"/>
+      <circle cx="452" cy="30" r="1.4" opacity=".7" class="tw1"/>
+      <circle cx="560" cy="118" r="1" opacity=".45"/>
+      <circle cx="642" cy="56" r="1.6" opacity=".8" class="tw2"/>
+      <circle cx="716" cy="160" r=".8" opacity=".35"/>
+      <circle cx="770" cy="34" r="1.1" opacity=".55"/>
+      <circle cx="1010" cy="120" r="1.3" opacity=".6"/>
+      <circle cx="1080" cy="196" r=".9" opacity=".4"/>
+      <circle cx="1150" cy="140" r="1.5" opacity=".7" class="tw3"/>
+      <circle cx="1132" cy="252" r="1" opacity=".45"/>
+      <circle cx="690" cy="236" r="1.1" opacity=".5"/>
+      <circle cx="728" cy="330" r=".9" opacity=".35"/>
+      <circle cx="520" cy="392" r="1.2" opacity=".5"/>
+      <circle cx="304" cy="414" r=".8" opacity=".35"/>
+      <circle cx="40" cy="404" r="1.1" opacity=".45"/>
+      <circle cx="636" cy="414" r="1.3" opacity=".55"/>
+    </g>
+
+    <!-- planet, lit on its upper-left rim -->
+    <circle cx="1080" cy="780" r="430" fill="url(#planet)"/>
+    <path d="M 690 600 A 430 430 0 0 1 1300 410" fill="none" stroke="#FF7A45" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+    <ellipse cx="930" cy="430" rx="34" ry="9" fill="#0B0E17" opacity=".45"/>
+    <ellipse cx="1050" cy="404" rx="18" ry="5" fill="#0B0E17" opacity=".4"/>
+
+    <!-- labels -->
+    <text x="48" y="56" class="mono" font-size="13" letter-spacing="1.5" fill="#9AA0AA">MISSION LOG / RIDIANSYAH</text>
+    <text x="1152" y="56" class="mono" font-size="13" letter-spacing="1.5" fill="#9AA0AA" text-anchor="end">7.72° S  110.36° E</text>
+
+    <!-- name -->
+    <text x="44" y="196" class="serif" font-size="96" fill="#EDEAE3">Wahyu</text>
+    <text x="44" y="286" class="serif" font-size="96" font-style="italic" fill="#EDEAE3" textLength="500" lengthAdjust="spacingAndGlyphs">Ridiansyah</text>
+
+    <text x="48" y="360" class="mono" font-size="18" fill="#C9CDD6">Frontend Engineer <tspan fill="#FF7A45">+</tspan> Software Engineer <tspan fill="#FF7A45">+</tspan> Project Manager <tspan fill="#FF7A45">+</tspan> UI/UX Designer</text>
+    <text x="48" y="392" class="mono" font-size="14" fill="#9AA0AA">Sleman, Indonesia. Designs in Figma, ships in React and Vue.</text>
+
+    <!-- tether from astronaut backpack to the name -->
+    <path class="tether" pathLength="1" d="M 868 206 C 800 330, 680 170, 574 262" fill="none" stroke="#9AA0AA" stroke-width="1.6" stroke-linecap="round"/>
+    <circle class="anchor" cx="574" cy="262" r="4.5" fill="#FF7A45"/>
+
+    <!-- astronaut -->
+    <g transform="translate(900 160) rotate(-14)">
+      <g class="drift">
+        <!-- backpack -->
+        <rect x="-40" y="-8" width="80" height="80" rx="12" fill="#B8BDC8" stroke="#0B0E17" stroke-width="3"/>
+        <!-- legs -->
+        <path d="M -14 70 L -22 104" stroke="#0B0E17" stroke-width="26" stroke-linecap="round"/>
+        <path d="M 14 70 L 28 100" stroke="#0B0E17" stroke-width="26" stroke-linecap="round"/>
+        <path d="M -14 70 L -22 104" stroke="#F2F0EA" stroke-width="20" stroke-linecap="round"/>
+        <path d="M 14 70 L 28 100" stroke="#F2F0EA" stroke-width="20" stroke-linecap="round"/>
+        <rect x="-34" y="100" width="24" height="12" rx="5" fill="#B8BDC8" stroke="#0B0E17" stroke-width="3" transform="rotate(12 -22 106)"/>
+        <rect x="16" y="96" width="24" height="12" rx="5" fill="#B8BDC8" stroke="#0B0E17" stroke-width="3" transform="rotate(-26 28 102)"/>
+        <!-- arms: left relaxed, right waving -->
+        <path d="M -28 12 L -58 44" stroke="#0B0E17" stroke-width="24" stroke-linecap="round"/>
+        <path d="M 28 12 L 60 -14" stroke="#0B0E17" stroke-width="24" stroke-linecap="round"/>
+        <path d="M -28 12 L -58 44" stroke="#F2F0EA" stroke-width="18" stroke-linecap="round"/>
+        <path d="M 28 12 L 60 -14" stroke="#F2F0EA" stroke-width="18" stroke-linecap="round"/>
+        <circle cx="-60" cy="47" r="10" fill="#B8BDC8" stroke="#0B0E17" stroke-width="3"/>
+        <circle cx="63" cy="-17" r="10" fill="#B8BDC8" stroke="#0B0E17" stroke-width="3"/>
+        <!-- torso -->
+        <rect x="-32" y="-4" width="64" height="80" rx="22" fill="#F2F0EA" stroke="#0B0E17" stroke-width="3"/>
+        <rect x="-17" y="18" width="34" height="22" rx="4" fill="#D6D9E0"/>
+        <circle cx="-7" cy="29" r="3.5" fill="#FF7A45"/>
+        <rect x="2" y="25" width="10" height="3" rx="1.5" fill="#8E95A3"/>
+        <rect x="2" y="31" width="7" height="3" rx="1.5" fill="#8E95A3"/>
+        <!-- helmet -->
+        <circle cx="0" cy="-36" r="38" fill="#F2F0EA" stroke="#0B0E17" stroke-width="3"/>
+        <rect x="-28" y="-56" width="56" height="38" rx="18" fill="#1A2133" stroke="#0B0E17" stroke-width="2"/>
+        <path d="M -18 -46 Q -10 -52 0 -52" stroke="#EDEAE3" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>
+        <path d="M 10 -26 Q 20 -28 22 -36" stroke="#FF7A45" stroke-width="3" stroke-linecap="round" fill="none" opacity=".85"/>
+      </g>
+    </g>
+  </g>
+</svg>
