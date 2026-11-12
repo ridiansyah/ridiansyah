@@ -4,8 +4,10 @@
     .serif { font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; }
     .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
     .pulse { transform-box: fill-box; transform-origin: center; animation-name: pulse; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
-    @keyframes pulse { 50% { opacity: 1; transform: scale(1.8); } }
-    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+    @keyframes pulse { 0%, 100% { opacity: .2; transform: scale(.7); } 42% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(2.2); } 60% { opacity: .3; transform: scale(.8); } }
+    .spark { transform-box: fill-box; transform-origin: center; opacity: 0; animation-name: spark; animation-timing-function: ease-out; animation-iteration-count: infinite; }
+    @keyframes spark { 0%, 72%, 100% { opacity: 0; transform: scale(.1) rotate(0deg); } 80% { opacity: 1; transform: scale(1) rotate(45deg); } 90% { opacity: 0; transform: scale(.3) rotate(90deg); } }
+    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; opacity: .5; } .spark { animation: none; opacity: 0; } }
   </style>
   <defs>
     <clipPath id="frame"><rect width="1200" height="240" rx="16"/></clipPath>
@@ -19,6 +21,13 @@
       <circle cx="1100" cy="60" r="1" opacity=".45" class="pulse" style="animation-duration:3.5s;animation-delay:-1.0s"/>
       <circle cx="1040" cy="200" r="1.2" opacity=".5" class="pulse" style="animation-duration:4.2s;animation-delay:-2.9s"/>
       <circle cx="560" cy="214" r=".9" opacity=".4" class="pulse" style="animation-duration:3.1s;animation-delay:-1.8s"/>
+    </g>
+
+    <!-- four-point sparkles that flash on the brightest stars -->
+    <g fill="#FFF6E8">
+      <g transform="translate(760 28) scale(0.9)"><path class="spark" d="M 0 -13 C .6 -2.2 2.2 -.6 13 0 C 2.2 .6 .6 2.2 0 13 C -.6 2.2 -2.2 .6 -13 0 C -2.2 -.6 -.6 -2.2 0 -13 Z" style="animation-duration:4.8s;animation-delay:-3.9s"/></g>
+      <g transform="translate(1100 60) scale(1.1)"><path class="spark" d="M 0 -13 C .6 -2.2 2.2 -.6 13 0 C 2.2 .6 .6 2.2 0 13 C -.6 2.2 -2.2 .6 -13 0 C -2.2 -.6 -.6 -2.2 0 -13 Z" style="animation-duration:6.6s;animation-delay:-0.3s"/></g>
+      <g transform="translate(1040 200) scale(0.8)"><path class="spark" d="M 0 -13 C .6 -2.2 2.2 -.6 13 0 C 2.2 .6 .6 2.2 0 13 C -.6 2.2 -2.2 .6 -13 0 C -2.2 -.6 -.6 -2.2 0 -13 Z" style="animation-duration:7.4s;animation-delay:-7.1s"/></g>
     </g>
 
     <!-- half moon: the seen side lit, the unseen side drawn only as an outline -->
