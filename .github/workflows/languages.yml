@@ -1,0 +1,40 @@
+name: Update languages banner
+
+on:
+  schedule:
+    # Mondays, 09:17 in Jakarta
+    - cron: "17 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: languages-banner
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Count languages and redraw the banner
+        run: python3 scripts/languages.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      # The banner shows the month, so this commits at least monthly. That keeps
+      # GitHub from pausing the schedule after 60 days without repo activity.
+      - name: Commit if something changed
+        run: |
+          git add README.md assets/languages.svg assets/languages-mobile.svg
+          if git diff --cached --quiet; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update languages banner"
+          git pull --rebase
+          git push

@@ -1,0 +1,7 @@
+    .serif { font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; }
+    .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation-name: pulse; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+    @keyframes pulse { 0%, 100% { opacity: .2; transform: scale(.7); } 42% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(2.2); } 60% { opacity: .3; transform: scale(.8); } }
+    .spark { transform-box: fill-box; transform-origin: center; opacity: 0; animation-name: spark; animation-timing-function: ease-out; animation-iteration-count: infinite; }
+    @keyframes spark { 0%, 72%, 100% { opacity: 0; transform: scale(.1) rotate(0deg); } 80% { opacity: 1; transform: scale(1) rotate(45deg); } 90% { opacity: 0; transform: scale(.3) rotate(90deg); } }
+    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; opacity: .5; } .spark { animation: none; opacity: 0; } }
